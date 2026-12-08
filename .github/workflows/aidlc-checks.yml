@@ -1,0 +1,31 @@
+name: aidlc-checks
+on:
+  pull_request:
+    branches: [dev]
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+jobs:
+  aidlc-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      # Phase 3: build and unit tests with coverage go here (DEVOPS-SETUP section 7)
+      - name: Run AIDLC checks
+        env:
+          AIDLC_BRANCH: ${{ github.head_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          git fetch --no-tags origin dev
+          printf '%s\n' "$PR_BODY" > "$RUNNER_TEMP/pr.md"
+          export AIDLC_PR_BODY="$RUNNER_TEMP/pr.md"
+          if [ -f coverage.lcov ]; then export AIDLC_COVERAGE=coverage.lcov; fi
+          fail=0
+          tools/aidlc/run_checks.sh origin/dev || fail=1
+          tools/aidlc-test/run_test_checks.sh origin/dev || fail=1
+          exit $fail
