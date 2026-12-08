@@ -43,7 +43,6 @@
 ## 6. Open Items
 | Item ID | Type | Description | Owner | Due |
 |---------|------|-------------|-------|-----|
-| OI-07 | QUESTION | BLOCKING: The BRD states that 'Suppliers can update bank, address and contact details, which trigger re-approval' (BR-10). However, the 'Out of scope' section explicitly excludes 'Supplier self-service updates to bank, address and contact details, with re-approval'. Is this a contradiction, or is the 'self-service' aspect of the update out of scope while the 'trigger' logic remains in scope? | vinayak Kadam | N/A |
 | OI-08 | QUESTION | BLOCKING: The BRD states that 'Purchase orders, invoicing and payment processing' are out of scope (BR-16). However, the objective BO-03 is to 'Reduce payment rejections caused by bad bank data'. If payment processing is out of scope, how will the system measure 'payment rejections' (BO-03) or ensure that the 'bad bank data' issue is resolved in a way that impacts the Finance team's ability to pay? | vinayak Kadam | N/A |
 
 ## 7. Open Change Requests
