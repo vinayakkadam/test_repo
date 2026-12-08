@@ -25,7 +25,7 @@
 <!-- One row per comment. Comment ID: <Review ID>-C## . Severity: MAJOR / MINOR / SUGGESTION. Status: OPEN / RESOLVED / NOT ACCEPTED. None: one row "N/A - none". -->
 | Comment ID | Location | Comment | Severity | Raised by | Resolution | Status |
 |------------|----------|---------|----------|-----------|------------|--------|
-| N/A - none | N/A | N/A | N/A | N/A | N/A | N/A |
+| TEST-RV-001-C01 | test | Approved | SUGGESTION | vinayak Kadam | N/A - not yet answered | OPEN |
 
 ## 4. Reviewers
 <!-- Everyone who reviewed. Outcome: ACCEPTED / CHANGES REQUESTED. -->
