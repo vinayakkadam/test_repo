@@ -8,77 +8,117 @@
 | Title | VOP-05: Provide Self-Service Supplier Profile Management and Status Visibility |
 | Version | 0.1 |
 | Status | DRAFT |
-| Priority | {{MUST / SHOULD / COULD / WON'T}} |
-| Business owner | {{NAME (ROLE)}} |
-| Source | {{CLIENT DOCUMENT / MEETING / PERSON, with date}} |
+| Priority | MUST |
+| Business owner | vinayak Kadam (PROJECT LEADER) |
+| Source | CLIENT DOCUMENT: 2026-12-08-business-requirements-document-vendor-onboarding-portal-samp.docx |
 
 ## 2. Business Objective
-<!-- The business outcome this CRS delivers, in the client's terms. Must be measurable through section 7. -->
-{{ONE_OR_TWO_SENTENCES_ON_THE_BUSINESS_OUTCOME}}
+Enable suppliers to create, update, and view their own profiles and onboarding status within the Vendor Onboarding Portal, reducing manual follow-ups and improving data accuracy for the supplier record.
 
 ## 3. Business Context and Problem Statement
-{{BACKGROUND, CURRENT_PROBLEM AND WHO_IT_AFFECTS}}
+Currently, supplier onboarding relies on email exchanges and manual data entry into the ERP, causing delays and data errors. Suppliers lack visibility into the status of their onboarding requests, leading to frustration and prolonged waiting times. This CRS addresses the need for a self-service mechanism where suppliers can manage their profiles and track progress without relying on email chains.
 
 ## 4. Target Users
 | Persona | Description | Need |
 |---------|-------------|------|
-| {{PERSONA}} | {{DESCRIPTION}} | {{NEED}} |
+| Supplier Contact | External vendor representative responsible for submitting company and compliance details. | Ability to register, submit documents, update profile details, and view the real-time status of their onboarding request. |
 
 ## 5. Scope
-<!-- In-scope work is described ONLY as use cases (5.1) plus non-interactive items (5.2). Do not repeat a use case as a capability list, and do not restate business rules: cite their numbers from section 7. A use case spanning several CRSs is owned by one CRS; the others reference its UC ID under Dependencies. -->
 ### 5.1 Use Cases
-<!-- Repeat the block below once per use case. A CRS may have zero use cases ONLY if section 5.2 has at least one item; then write "N/A - no use cases; scope covered by 5.2 Other In-Scope Items" here and omit the block. UC ID: <CRS ID>-UC## . Actor may be a user role, an external system or a scheduler. Main flow: at most 7 high-level steps; detailed behaviour belongs in SR acceptance criteria. -->
 <!-- repeat min=0 -->
-#### {{UC_ID}}: {{UC_NAME}}
+#### TEST-CRS-06-UC01: Register Supplier Profile
 | Field | Value |
 |-------|-------|
-| Actor | {{USER ROLE / EXTERNAL SYSTEM / SCHEDULER}} |
-| Goal | {{WHAT_THE_ACTOR_WANTS_TO_ACHIEVE}} |
-| Trigger | {{WHAT_STARTS_IT}} |
-| Outcome | {{END_STATE_ON_SUCCESS}} |
-| Business rules applied | {{RULE NUMBERS FROM SECTION 7 or N/A - none}} |
+| Actor | Supplier Contact |
+| Goal | Create a new supplier profile in the system. |
+| Trigger | Supplier receives a secure, time-limited registration invitation link. |
+| Outcome | Supplier profile is created and visible to Procurement and Finance. |
+| Business rules applied | N/A - none |
 
 | Step | Action |
 |------|--------|
-| S1 | {{ACTOR_OR_SYSTEM_ACTION}} |
+| S1 | Supplier clicks the invitation link. |
+| S2 | System validates link expiry and session security. |
+| S3 | Supplier enters company, tax, bank, contact, and certification details. |
+| S4 | System validates mandatory fields and document requirements. |
+| S5 | Supplier uploads required documents (PDF, JPG, PNG). |
+| S6 | System performs automated checks (tax ID format, bank validation, sanctions). |
+| S7 | System creates the draft profile and notifies Procurement. |
+<!-- /repeat -->
 
-| Flow ID | Branches from step | Condition | Result |
-|---------|--------------------|-----------|--------|
-| {{A1 (alternate) / E1 (exception) or N/A - none}} | {{STEP_ID or N/A}} | {{CONDITION or N/A}} | {{RESULT or N/A}} |
+#### TEST-CRS-06-UC02: View Onboarding Status
+| Field | Value |
+|-------|-------|
+| Actor | Supplier Contact |
+| Goal | View the current status of their onboarding request. |
+| Trigger | Supplier logs into the portal or receives a status update notification. |
+| Outcome | Supplier sees the current step and duration of their request. |
+| Business rules applied | N/A - none |
+
+| Step | Action |
+|------|--------|
+| S1 | Supplier logs into the portal. |
+| S2 | System filters requests by Supplier ID. |
+| S3 | System displays the current status (e.g., Pending, Under Review, Approved). |
+<!-- /repeat -->
+
+#### TEST-CRS-06-UC03: Update Supplier Profile
+| Field | Value |
+|-------|-------|
+| Actor | Supplier Contact |
+| Goal | Update bank, address, or contact details on their existing profile. |
+| Trigger | Supplier clicks "Edit Profile" and modifies details. |
+| Outcome | Profile is updated; if bank details change, a re-approval workflow is triggered. |
+| Business rules applied | N/A - none |
+
+| Step | Action |
+|------|--------|
+| S1 | Supplier logs in and selects "Edit Profile". |
+| S2 | Supplier modifies address or contact details. |
+| S3 | System validates changes against existing rules. |
+| S4 | If bank details change, system triggers re-approval workflow. |
 <!-- /repeat -->
 
 ### 5.2 Other In-Scope Items
-<!-- Only work that is not an actor-driven use case: data migration, batch jobs, reports, housekeeping. Item ID: <CRS ID>-IS## -->
 | Item ID | Item | Type |
 |---------|------|------|
-| TEST-CRS-06-IS{{## or N/A - none}} | {{ITEM or N/A}} | {{MIGRATION / BATCH / REPORT / HOUSEKEEPING / OTHER or N/A}} |
+| TEST-CRS-06-IS01 | Supplier Profile Database | DATA |
+| TEST-CRS-06-IS02 | Status Notification Service | BATCH |
 
 ### 5.3 Out of Scope
 | # | Item | Reason |
-|---|------|--------|
-| 1 | {{ITEM or N/A - none}} | {{REASON or N/A}} |
+|---|------|-------|
+| 1 | Purchase orders, invoicing and payment processing | Covered by separate CRS (TEST-CRS-07). |
+| 2 | Supplier performance scoring and contract management | Out of scope for Release 1. |
+| 3 | Mobile native apps | The portal will be responsive web only. |
 
 ## 6. Success Criteria
-<!-- At least one criterion must measure the Business Objective in section 2, with a target value and date. -->
 | # | Criterion | Measure | Target |
 |---|-----------|---------|--------|
-| 1 | {{CRITERION}} | {{MEASURE}} | {{TARGET}} |
+| 1 | Supplier can complete registration without manual email follow-up. | Time to complete registration | Under 30 minutes |
+| 2 | Supplier can view their onboarding status in real-time. | Status update latency | Under 5 minutes |
+| 3 | Supplier can update profile details without re-submission (except bank). | Update success rate | 100% |
 
 ## 7. Business Rules
 | # | Rule |
 |---|------|
-| 1 | {{RULE or N/A - none}} |
+| 1 | Registration invitation link expires after 14 days. |
+| 2 | Mandatory fields must be completed before profile creation. |
+| 3 | Document uploads must be in PDF, JPG, or PNG format (max 10 MB each). |
+| 4 | Bank changes always require Finance re-approval before taking effect in ERP. |
+| 5 | Profile updates to address or contact details do not trigger re-approval. |
 
 ## 8. Quality and Compliance Expectations
-<!-- Business-level quality needs, in the client's terms. ID: <CRS ID>-QE## . Each one must be covered by at least one non-functional SR in Stage 2. Category: Performance / Security / Privacy and compliance / Availability / Usability and accessibility / Scalability / Other -->
 | QE ID | Category | Expectation | Measure or reference |
 |-------|----------|-------------|----------------------|
-| TEST-CRS-06-QE{{## or N/A - none}} | {{CATEGORY or N/A}} | {{EXPECTATION or N/A}} | {{MEASURE, STANDARD OR REGULATION or N/A}} |
+| TEST-CRS-06-QE01 | Security | Bank and tax data encrypted at rest and in transit. | TLS 1.2+ |
+| TEST-CRS-06-QE02 | Usability and accessibility | Supplier can complete registration in under 30 minutes. | WCAG 2.1 AA |
+| TEST-CRS-06-QE03 | Privacy and compliance | Personal data handled in line with applicable data-protection law. | India DPDP Act, GDPR |
 
 ## 9. Dependencies
 | Depends on | Type | Description |
 |------------|------|-------------|
-| {{ID_OR_NAME or N/A - none}} | {{CRS / EXTERNAL SYSTEM / DATA / TEAM or N/A}} | {{DESCRIPTION or N/A}} |
+| N/A - none | N/A | N/A |
 
 ## 10. Assumptions and Constraints
 | Type | Description |
@@ -93,7 +133,8 @@
 ## 12. Open Questions
 | Question ID | Question | Raised to | Status | Answer |
 |-------------|----------|-----------|--------|--------|
-| TEST-CRS-06-Q{{##}} | {{QUESTION or N/A - none}} | {{NAME (ROLE) or N/A}} | {{OPEN / ANSWERED or N/A}} | {{ANSWER or N/A}} |
+| TEST-CRS-06-Q01 | What specific data fields are required for the initial supplier profile? | {{NAME (ROLE) or N/A}} | {{OPEN / ANSWERED or N/A}} | {{ANSWER or N/A}} |
+| TEST-CRS-06-Q02 | How should expired registration links be handled if the supplier cannot access them? | {{NAME (ROLE) or N/A}} | {{OPEN / ANSWERED or N/A}} | {{ANSWER or N/A}} |
 
 ## 13. Change History
 | Version | Date | Change | Author | CR ID |
