@@ -7,8 +7,8 @@
 | Project type | LEGACY |
 | Current phase | 0 - Project Initiation |
 | Current stage | Stage 1 |
-| Stage status | IN PROGRESS |
-| Waiting on | N/A - nothing pending |
+| Stage status | IN REVIEW |
+| Waiting on | Member 1 (TECH LEADER) |
 | Last updated | 2026-12-08 by vinayak Kadam (PROJECT LEADER) |
 
 ## 2. Team
