@@ -7,9 +7,9 @@
 | Project type | LEGACY |
 | Current phase | 0 - Project Initiation |
 | Current stage | Stage 1 |
-| Stage status | IN REVIEW |
-| Waiting on | Ben Okafor (TECH LEADER) |
-| Last updated | 2026-12-08 by vinayak Kadam (PROJECT LEADER) |
+| Stage status | WAITING FOR APPROVAL |
+| Waiting on | vinayak Kadam (PROJECT LEADER) |
+| Last updated | 2026-12-08 by Ben Okafor (TECH LEADER) |
 
 ## 2. Team
 | Name | Role |
