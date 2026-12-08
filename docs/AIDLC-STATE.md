@@ -4,9 +4,9 @@
 ## 1. Current Position
 | Field | Value |
 |-------|-------|
-| Project type | LEGACY |
-| Current phase | 0 - Project Initiation |
-| Current stage | Stage 2 |
+| Project type | SCRATCH |
+| Current phase | 1 - Requirements |
+| Current stage | Stage 1 |
 | Stage status | NOT STARTED |
 | Waiting on | N/A - nothing pending |
 | Last updated | 2026-12-08 by vinayak Kadam (PROJECT LEADER) |

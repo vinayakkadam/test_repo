@@ -10,3 +10,5 @@
 | 3 | 2026-12-08 | 0 / Stage 1 | Approved | docs/AIDLC-STATE.md v0.1; docs/AUDIT.md v0.1 | vinayak Kadam (PROJECT LEADER) | TEST-RV-001 |
 | 4 | 2026-12-08 | 0 / Stage 1 | Baselined | AIDLC-STATE.md, AUDIT.md v1.0 | vinayak Kadam (PROJECT LEADER) | TEST-RV-001 |
 | 5 | 2026-12-08 | 0 / Stage 1 | Merged to dev | Project initiation v1.0 | vinayak Kadam (PROJECT LEADER) | PR #1 (3168464) |
+| 6 | 2026-12-08 | 0 / Stage 1 | Project type corrected | AIDLC-STATE.md: LEGACY to SCRATCH; Stage 2 (codebase baseline) dropped, not merged | vinayak Kadam (PROJECT LEADER) | Branch aidlc/phase-0-stage-2 not merged |
+| 7 | 2026-12-08 | 0 / Stage 1 | Phase closed | Phase 0 | vinayak Kadam (PROJECT LEADER) | PR #1 (3168464) |
