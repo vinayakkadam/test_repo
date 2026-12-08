@@ -37,11 +37,11 @@
 <!-- One row per approval, in the order required by the gate (Order 1, 2, ...). Decision: APPROVED / APPROVED WITH CONDITIONS / REJECTED / PENDING. Conditions become open items in docs/AIDLC-STATE.md. -->
 | Order | Approver | Role | Decision | Date | Conditions |
 |-------|----------|------|----------|------|------------|
-| N/A | N/A - none yet | N/A | N/A | N/A | N/A - none |
+| 1 | vinayak Kadam | PROJECT LEADER | APPROVED | 2026-12-08 | N/A - none |
 
 ## 6. Next Step
 | Field | Value |
 |-------|-------|
-| Next stage unlocked | NO |
+| Next stage unlocked | YES |
 | Next stage | 0 / Stage 2 |
-| AUDIT.md entry | 2 |
+| AUDIT.md entry | 3 |
