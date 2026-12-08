@@ -8,3 +8,4 @@
 | 1 | 2026-12-08 | 0 / Stage 1 | Initialised | AIDLC-STATE.md v0.1 | vinayak Kadam (PROJECT LEADER) | N/A |
 | 2 | 2026-12-08 | 0 / Stage 1 | Submitted for review | AIDLC-STATE.md, AUDIT.md | vinayak Kadam (PROJECT LEADER) | TEST-RV-001 |
 | 3 | 2026-12-08 | 0 / Stage 1 | Approved | docs/AIDLC-STATE.md v0.1; docs/AUDIT.md v0.1 | vinayak Kadam (PROJECT LEADER) | TEST-RV-001 |
+| 4 | 2026-12-08 | 0 / Stage 1 | Baselined | AIDLC-STATE.md, AUDIT.md v1.0 | vinayak Kadam (PROJECT LEADER) | TEST-RV-001 |

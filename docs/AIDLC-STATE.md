@@ -37,7 +37,8 @@
 ## 5. Baselined Artifacts
 | Artifact | Path | Version | Approved by | Date |
 |----------|------|---------|-------------|------|
-| N/A - none yet | N/A | N/A | N/A | N/A |
+| AIDLC state | docs/AIDLC-STATE.md | 1.0 | vinayak Kadam (PROJECT LEADER) | 2026-12-08 |
+| Audit log | docs/AUDIT.md | 1.0 | vinayak Kadam (PROJECT LEADER) | 2026-12-08 |
 
 ## 6. Open Items
 | Item ID | Type | Description | Owner | Due |
