@@ -6,9 +6,9 @@
 |-------|-------|
 | Project type | LEGACY |
 | Current phase | 0 - Project Initiation |
-| Current stage | Stage 1 |
-| Stage status | APPROVED |
-| Waiting on | vinayak Kadam (PROJECT LEADER): baseline and merge to dev |
+| Current stage | Stage 2 |
+| Stage status | NOT STARTED |
+| Waiting on | N/A - nothing pending |
 | Last updated | 2026-12-08 by vinayak Kadam (PROJECT LEADER) |
 
 ## 2. Team
