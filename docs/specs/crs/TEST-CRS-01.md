@@ -1,101 +1,222 @@
 <!-- AIDLC-TEMPLATE: TPL-CRS v1.5 | Do not edit this line -->
-# TEST-CRS-01: Business Requirements Document — Vendor Onboarding Portal (Sample) 8 Dec 2026 · @Vinayak This is a sample BRD for a fictional company, Northwind Components Ltd., a mid-size manufacturer with about 1,200 active suppliers. All names, figures and dates are illustrative. Document control Field Value Project Vendor Onboarding Portal (VOP) Document ID BRD-VOP-001 Version 0.1 (Draft) Business sponsor Head of Procurement Business owner Vendor Management Lead Prepared by Business Analyst Approvers CFO, Head of Procurement, IT Director, Compliance Manager Version Date Author Change 0.1 08 Dec 2026 Business Analyst Initial draft for review Executive summary Northwind will replace its email-and-spreadsheet supplier onboarding with a self-service web portal, cutting average onboarding time from 21 days to 7 days by Q3 2027. Suppliers will register, upload documents and track status online, while Procurement, Finance and Compliance review and approve in a single tracked workflow. Background and problem statement Today a new supplier is onboarded through emailed PDF forms, a shared spreadsheet tracker and manual entry into the ERP vendor master. This creates four problems: • Slow cycle time: onboarding takes 21 working days on average; urgent purchases are delayed or bypass the process. • Data quality: about 18% of vendor master records have missing or mismatched bank, tax or address data, causing payment rejections. • Compliance exposure: there is no consistent audit trail of who verified tax IDs, bank details or sanctions screening, which was flagged in the last internal audit. • Poor visibility: suppliers and requesters chase status by email; Procurement spends roughly 30% of its time on follow-ups. Business objectives and success criteria Each objective is measured against the baseline from the last 12 months, six months after go-live. ID Objective Baseline Target Measured by BO-01 Reduce supplier onboarding cycle time 21 working days 7 working days Portal workflow timestamps BO-02 Improve vendor master data quality 18% records with errors Under 2% Monthly data-quality report BO-03 Reduce payment rejections caused by bad bank data 45 per quarter Under 5 per quarter Finance AP exception log BO-04 Provide a complete audit trail for every approval Partial, manual 100% of onboardings Internal audit sample BO-05 Cut Procurement time spent on follow-ups ~30% of team time Under 10% Time survey, quarterly BO-06 Raise supplier satisfaction with onboarding Not measured CSAT 4.0 / 5 or higher Post-onboarding survey Scope Release 1 covers new domestic and international suppliers of goods and services, plus updates to existing supplier profiles. In scope • Internal request to onboard a new supplier • Supplier self-registration via a secure invitation link • Online forms for company, tax, bank, contact and certification details • Document upload (tax certificates, bank letter, ISO certificates, insurance) • Automated checks: tax ID format, bank account validation, sanctions screening • Multi-step review and approval workflow (Procurement, Compliance, Finance) • Creation of the approved vendor record in the ERP vendor master • Supplier self-service updates to bank, address and contact details, with re-approval • Status dashboard and email notifications for requesters, reviewers and suppliers • Audit log and standard reports Out of scope • Purchase orders, invoicing and payment processing • Supplier performance scoring and contract management • Migration cleanup of the full legacy vendor master (separate data project) • Mobile native apps (the portal will be responsive web only) Stakeholders and user roles Role Who Interest / responsibility in the portal Business sponsor Head of Procurement Funds the project, owns objectives, final sign-off Requester Any employee needing a new supplier Raises onboarding request, tracks status Supplier contact External vendor representative Registers, submits data and documents, updates profile Procurement reviewer Vendor Management team Validates commercial details, coordinates the workflow Compliance reviewer Compliance team Reviews sanctions, certifications and risk flags Finance approver Accounts Payable Verifies bank and tax details, approves for payment ERP administrator IT Maintains integration with the vendor master Auditor Internal Audit Read-only access to audit trail and reports System administrator IT Manages users, roles, form fields and workflow rules Current and future state Current state. A requester emails Procurement, who emails PDF forms to the supplier. Completed forms come back by email, are logged in a shared spreadsheet, and are passed by email to Compliance and Finance. Finance then keys the record into the ERP by hand. No step has an owner-visible status or SLA. Future state. Every onboarding runs as one case in the portal, from request to ERP record, with each step timed and logged. Automated checks run before any human review, so reviewers see tax, bank and sanctions results up front; any reviewer can send the case back to the supplier, who corrects and resubmits in the same case. Business requirements Sixteen requirements are listed; ten are Must-haves for Release 1. Priority uses MoSCoW and IDs are permanent for traceability to user stories and test cases. ID Requirement Priority Acceptance criteria Objective BR-01 An employee can raise a request to onboard a new supplier, stating business justification and expected annual spend. Must Request form saves with mandatory fields; a unique request number is generated. BO-01 BR-02 The system sends the supplier a secure, time-limited registration invitation. Must Link expires after 14 days; expired links can be reissued by Procurement. BO-01 BR-03 The supplier can enter company, tax, bank, contact and certification details online and save a draft. Must Supplier can leave and resume; all mandatory fields validated before submit. BO-01, BO-02 BR-04 The supplier can upload required documents based on supplier type and country. Must Required document list changes by type/country; PDF, JPG, PNG up to 10 MB each. BO-02 BR-05 The system validates tax ID format and bank account details automatically. Must Invalid formats are blocked at entry; bank validation result is stored on the record. BO-02, BO-03 BR-06 The system screens every supplier against sanctions and watch lists before approval. Must Screening runs on submit; any match routes the case to Compliance and blocks approval. BO-04 BR-07 Submissions follow a configurable approval workflow: Procurement, then Compliance, then Finance. Must Each approver can approve, reject or return for correction with a mandatory comment. BO-01, BO-04 BR-08 Approved suppliers are created automatically in the ERP vendor master. Must Vendor record and ERP vendor number created within 15 minutes of final approval. BO-01, BO-02 BR-09 Every action is logged with user, timestamp, old and new values. Must Audit log is read-only and exportable; retained for 7 years. BO-04 BR-10 Suppliers can update bank, address and contact details, which trigger re-approval. Must Bank changes always require Finance re-approval before taking effect in ERP. BO-03, BO-04 BR-11 Requesters, reviewers and suppliers receive email notifications at each status change. Should Notifications sent within 5 minutes; templates editable by admins. BO-05 BR-12 Users see a dashboard of requests by status, age and owner. Should Filters by status, category, country and date; overdue items highlighted. BO-05 BR-13 Reviewers are reminded, then escalated, when a step exceeds its SLA. Should Reminder at 2 working days; escalation to manager at 4 working days. BO-01 BR-14 Standard reports on cycle time, rejection reasons and volume are available. Could Reports exportable to Excel and CSV. BO-01, BO-05 BR-15 Suppliers complete a short satisfaction survey after onboarding. Could Survey sent on approval; results available in reports. BO-06 BR-16 Expiring certificates (e.g. insurance, ISO) trigger renewal requests. Won't (R1) Deferred to Release 2. BO-04 Non-functional requirements ID Category Requirement NFR-01 Security Internal users sign in with company SSO; suppliers use email plus one-time passcode. NFR-02 Security Bank and tax data encrypted at rest and in transit (TLS 1.2+); bank numbers masked on screen except to Finance. NFR-03 Access control Role-based access; users see only the requests their role permits. NFR-04 Availability 99.5% uptime during business hours (Mon–Fri, 08:00–20:00 IST). NFR-05 Performance Pages load in under 3 seconds for 95% of requests at 200 concurrent users. NFR-06 Scalability Supports 3,000 active suppliers and 150 new onboardings per month without redesign. NFR-07 Usability Supplier can complete registration in under 30 minutes; WCAG 2.1 AA accessible. NFR-08 Data retention Records and audit logs retained for 7 years, then archived per records policy. NFR-09 Compliance Personal data handled in line with applicable data-protection law (e.g. India DPDP Act, GDPR for EU suppliers). NFR-10 Localisation English at launch; date, currency and address formats by supplier country. Assumptions, constraints and dependencies Assumptions • The ERP exposes an API for creating and updating vendor master records. • Suppliers have email access and can upload scanned documents. • Approval roles and delegations are already defined in the HR system. Constraints • Budget is capped at the approved FY27 allocation; no new ERP licences. • Go-live must avoid the year-end financial close window (15 Mar – 15 Apr). • Hosting must use the company's approved cloud tenancy. Dependencies • Sanctions-screening service subscription (procured by Compliance). • Bank account validation service (procured by Finance). • ERP integration team availability for build and testing. • SSO configuration by the Identity team. Risks and mitigations ID Risk Likelihood Impact Mitigation R-01 ERP integration takes longer than planned Medium High Start integration spike in week 1; fall back to a validated CSV upload for go-live. R-02 Suppliers resist using a portal Medium Medium Short guide and video; Procurement helpdesk for first 3 months. R-03 Poor legacy data pollutes the new process High Medium Run the separate data-cleanup project in parallel; validate on every profile update. R-04 Approvers become a bottleneck Medium High SLA reminders, escalation and delegation rules (BR-13). R-05 Third-party screening or bank validation services unavailable Low High Queue and retry; manual-check path with audit log entry. High-level milestones Release 1 is targeted to go live in early May 2027, after the year-end close window. 1.  BRD sign-off — January 2027 2.  Solution design and vendor/platform selection — February 2027 3.  Build and ERP integration — February to April 2027 4.  User acceptance testing with 10 pilot suppliers — April 2027 5.  Go-live, Release 1 — May 2027 6.  Benefits review against BO-01 to BO-06 — November 2027 Glossary Term Meaning BRD Business Requirements Document ERP Enterprise Resource Planning system holding the vendor master Vendor master The ERP's official record of each supplier Sanctions screening Check of a supplier against government and international watch lists MoSCoW Must, Should, Could, Won't prioritisation SLA Service-level agreement; here, the target time for each approval step Approval and sign-off Role Name Decision Date Head of Procurement (Sponsor)    CFO    IT Director    Compliance Manager
+# TEST-CRS-01: Vendor Onboarding Portal (VOP)
 
 ## 1. CRS Summary
 | Field | Value |
 |-------|-------|
 | CRS ID | TEST-CRS-01 |
-| Title | Business Requirements Document — Vendor Onboarding Portal (Sample) 8 Dec 2026 · @Vinayak This is a sample BRD for a fictional company, Northwind Components Ltd., a mid-size manufacturer with about 1,200 active suppliers. All names, figures and dates are illustrative. Document control Field Value Project Vendor Onboarding Portal (VOP) Document ID BRD-VOP-001 Version 0.1 (Draft) Business sponsor Head of Procurement Business owner Vendor Management Lead Prepared by Business Analyst Approvers CFO, Head of Procurement, IT Director, Compliance Manager Version Date Author Change 0.1 08 Dec 2026 Business Analyst Initial draft for review Executive summary Northwind will replace its email-and-spreadsheet supplier onboarding with a self-service web portal, cutting average onboarding time from 21 days to 7 days by Q3 2027. Suppliers will register, upload documents and track status online, while Procurement, Finance and Compliance review and approve in a single tracked workflow. Background and problem statement Today a new supplier is onboarded through emailed PDF forms, a shared spreadsheet tracker and manual entry into the ERP vendor master. This creates four problems: • Slow cycle time: onboarding takes 21 working days on average; urgent purchases are delayed or bypass the process. • Data quality: about 18% of vendor master records have missing or mismatched bank, tax or address data, causing payment rejections. • Compliance exposure: there is no consistent audit trail of who verified tax IDs, bank details or sanctions screening, which was flagged in the last internal audit. • Poor visibility: suppliers and requesters chase status by email; Procurement spends roughly 30% of its time on follow-ups. Business objectives and success criteria Each objective is measured against the baseline from the last 12 months, six months after go-live. ID Objective Baseline Target Measured by BO-01 Reduce supplier onboarding cycle time 21 working days 7 working days Portal workflow timestamps BO-02 Improve vendor master data quality 18% records with errors Under 2% Monthly data-quality report BO-03 Reduce payment rejections caused by bad bank data 45 per quarter Under 5 per quarter Finance AP exception log BO-04 Provide a complete audit trail for every approval Partial, manual 100% of onboardings Internal audit sample BO-05 Cut Procurement time spent on follow-ups ~30% of team time Under 10% Time survey, quarterly BO-06 Raise supplier satisfaction with onboarding Not measured CSAT 4.0 / 5 or higher Post-onboarding survey Scope Release 1 covers new domestic and international suppliers of goods and services, plus updates to existing supplier profiles. In scope • Internal request to onboard a new supplier • Supplier self-registration via a secure invitation link • Online forms for company, tax, bank, contact and certification details • Document upload (tax certificates, bank letter, ISO certificates, insurance) • Automated checks: tax ID format, bank account validation, sanctions screening • Multi-step review and approval workflow (Procurement, Compliance, Finance) • Creation of the approved vendor record in the ERP vendor master • Supplier self-service updates to bank, address and contact details, with re-approval • Status dashboard and email notifications for requesters, reviewers and suppliers • Audit log and standard reports Out of scope • Purchase orders, invoicing and payment processing • Supplier performance scoring and contract management • Migration cleanup of the full legacy vendor master (separate data project) • Mobile native apps (the portal will be responsive web only) Stakeholders and user roles Role Who Interest / responsibility in the portal Business sponsor Head of Procurement Funds the project, owns objectives, final sign-off Requester Any employee needing a new supplier Raises onboarding request, tracks status Supplier contact External vendor representative Registers, submits data and documents, updates profile Procurement reviewer Vendor Management team Validates commercial details, coordinates the workflow Compliance reviewer Compliance team Reviews sanctions, certifications and risk flags Finance approver Accounts Payable Verifies bank and tax details, approves for payment ERP administrator IT Maintains integration with the vendor master Auditor Internal Audit Read-only access to audit trail and reports System administrator IT Manages users, roles, form fields and workflow rules Current and future state Current state. A requester emails Procurement, who emails PDF forms to the supplier. Completed forms come back by email, are logged in a shared spreadsheet, and are passed by email to Compliance and Finance. Finance then keys the record into the ERP by hand. No step has an owner-visible status or SLA. Future state. Every onboarding runs as one case in the portal, from request to ERP record, with each step timed and logged. Automated checks run before any human review, so reviewers see tax, bank and sanctions results up front; any reviewer can send the case back to the supplier, who corrects and resubmits in the same case. Business requirements Sixteen requirements are listed; ten are Must-haves for Release 1. Priority uses MoSCoW and IDs are permanent for traceability to user stories and test cases. ID Requirement Priority Acceptance criteria Objective BR-01 An employee can raise a request to onboard a new supplier, stating business justification and expected annual spend. Must Request form saves with mandatory fields; a unique request number is generated. BO-01 BR-02 The system sends the supplier a secure, time-limited registration invitation. Must Link expires after 14 days; expired links can be reissued by Procurement. BO-01 BR-03 The supplier can enter company, tax, bank, contact and certification details online and save a draft. Must Supplier can leave and resume; all mandatory fields validated before submit. BO-01, BO-02 BR-04 The supplier can upload required documents based on supplier type and country. Must Required document list changes by type/country; PDF, JPG, PNG up to 10 MB each. BO-02 BR-05 The system validates tax ID format and bank account details automatically. Must Invalid formats are blocked at entry; bank validation result is stored on the record. BO-02, BO-03 BR-06 The system screens every supplier against sanctions and watch lists before approval. Must Screening runs on submit; any match routes the case to Compliance and blocks approval. BO-04 BR-07 Submissions follow a configurable approval workflow: Procurement, then Compliance, then Finance. Must Each approver can approve, reject or return for correction with a mandatory comment. BO-01, BO-04 BR-08 Approved suppliers are created automatically in the ERP vendor master. Must Vendor record and ERP vendor number created within 15 minutes of final approval. BO-01, BO-02 BR-09 Every action is logged with user, timestamp, old and new values. Must Audit log is read-only and exportable; retained for 7 years. BO-04 BR-10 Suppliers can update bank, address and contact details, which trigger re-approval. Must Bank changes always require Finance re-approval before taking effect in ERP. BO-03, BO-04 BR-11 Requesters, reviewers and suppliers receive email notifications at each status change. Should Notifications sent within 5 minutes; templates editable by admins. BO-05 BR-12 Users see a dashboard of requests by status, age and owner. Should Filters by status, category, country and date; overdue items highlighted. BO-05 BR-13 Reviewers are reminded, then escalated, when a step exceeds its SLA. Should Reminder at 2 working days; escalation to manager at 4 working days. BO-01 BR-14 Standard reports on cycle time, rejection reasons and volume are available. Could Reports exportable to Excel and CSV. BO-01, BO-05 BR-15 Suppliers complete a short satisfaction survey after onboarding. Could Survey sent on approval; results available in reports. BO-06 BR-16 Expiring certificates (e.g. insurance, ISO) trigger renewal requests. Won't (R1) Deferred to Release 2. BO-04 Non-functional requirements ID Category Requirement NFR-01 Security Internal users sign in with company SSO; suppliers use email plus one-time passcode. NFR-02 Security Bank and tax data encrypted at rest and in transit (TLS 1.2+); bank numbers masked on screen except to Finance. NFR-03 Access control Role-based access; users see only the requests their role permits. NFR-04 Availability 99.5% uptime during business hours (Mon–Fri, 08:00–20:00 IST). NFR-05 Performance Pages load in under 3 seconds for 95% of requests at 200 concurrent users. NFR-06 Scalability Supports 3,000 active suppliers and 150 new onboardings per month without redesign. NFR-07 Usability Supplier can complete registration in under 30 minutes; WCAG 2.1 AA accessible. NFR-08 Data retention Records and audit logs retained for 7 years, then archived per records policy. NFR-09 Compliance Personal data handled in line with applicable data-protection law (e.g. India DPDP Act, GDPR for EU suppliers). NFR-10 Localisation English at launch; date, currency and address formats by supplier country. Assumptions, constraints and dependencies Assumptions • The ERP exposes an API for creating and updating vendor master records. • Suppliers have email access and can upload scanned documents. • Approval roles and delegations are already defined in the HR system. Constraints • Budget is capped at the approved FY27 allocation; no new ERP licences. • Go-live must avoid the year-end financial close window (15 Mar – 15 Apr). • Hosting must use the company's approved cloud tenancy. Dependencies • Sanctions-screening service subscription (procured by Compliance). • Bank account validation service (procured by Finance). • ERP integration team availability for build and testing. • SSO configuration by the Identity team. Risks and mitigations ID Risk Likelihood Impact Mitigation R-01 ERP integration takes longer than planned Medium High Start integration spike in week 1; fall back to a validated CSV upload for go-live. R-02 Suppliers resist using a portal Medium Medium Short guide and video; Procurement helpdesk for first 3 months. R-03 Poor legacy data pollutes the new process High Medium Run the separate data-cleanup project in parallel; validate on every profile update. R-04 Approvers become a bottleneck Medium High SLA reminders, escalation and delegation rules (BR-13). R-05 Third-party screening or bank validation services unavailable Low High Queue and retry; manual-check path with audit log entry. High-level milestones Release 1 is targeted to go live in early May 2027, after the year-end close window. 1.  BRD sign-off — January 2027 2.  Solution design and vendor/platform selection — February 2027 3.  Build and ERP integration — February to April 2027 4.  User acceptance testing with 10 pilot suppliers — April 2027 5.  Go-live, Release 1 — May 2027 6.  Benefits review against BO-01 to BO-06 — November 2027 Glossary Term Meaning BRD Business Requirements Document ERP Enterprise Resource Planning system holding the vendor master Vendor master The ERP's official record of each supplier Sanctions screening Check of a supplier against government and international watch lists MoSCoW Must, Should, Could, Won't prioritisation SLA Service-level agreement; here, the target time for each approval step Approval and sign-off Role Name Decision Date Head of Procurement (Sponsor)    CFO    IT Director    Compliance Manager |
+| Title | Vendor Onboarding Portal (VOP) |
 | Version | 0.1 |
 | Status | DRAFT |
-| Priority | {{MUST / SHOULD / COULD / WON'T}} |
-| Business owner | {{NAME (ROLE)}} |
-| Source | {{CLIENT DOCUMENT / MEETING / PERSON, with date}} |
+| Priority | MUST |
+| Business owner | Vendor Management Lead |
+| Source | Meeting - Vendor Onboarding Kickoff, 08 Dec 2026 |
 
 ## 2. Business Objective
-<!-- The business outcome this CRS delivers, in the client's terms. Must be measurable through section 7. -->
-{{ONE_OR_TWO_SENTENCES_ON_THE_BUSINESS_OUTCOME}}
+Reduce the average time to onboard a new supplier from 21 working days to 7 working days by Q3 2027, while ensuring 100% of onboardings have a complete audit trail and payment rejection rates due to bad bank data fall below 5 per quarter.
 
 ## 3. Business Context and Problem Statement
-{{BACKGROUND, CURRENT_PROBLEM AND WHO_IT_AFFECTS}}
+Currently, Northwind Components Ltd. onboards new suppliers through a manual process involving emailed PDF forms, a shared spreadsheet tracker, and manual entry into the ERP vendor master. This manual approach creates four critical problems:
+- **Slow cycle time:** Onboarding takes 21 working days on average, delaying urgent purchases.
+- **Data quality:** Approximately 18% of vendor master records have missing or mismatched bank, tax, or address data, causing payment rejections.
+- **Compliance exposure:** There is no consistent audit trail of who verified tax IDs, bank details, or sanctions screening, which was flagged in the last internal audit.
+- **Poor visibility:** Suppliers and requesters chase status by email; Procurement spends roughly 30% of its time on follow-ups.
 
 ## 4. Target Users
 | Persona | Description | Need |
 |---------|-------------|------|
-| {{PERSONA}} | {{DESCRIPTION}} | {{NEED}} |
+| Requester | Any employee needing a new supplier | Raise onboarding request, track status |
+| Supplier contact | External vendor representative | Register, submit data and documents, update profile |
+| Procurement reviewer | Vendor Management team | Validate commercial details, coordinate the workflow |
+| Compliance reviewer | Compliance team | Review sanctions, certifications and risk flags |
+| Finance approver | Accounts Payable | Verify bank and tax details, approve for payment |
+| ERP administrator | IT | Maintain integration with the vendor master |
+| Auditor | Internal Audit | Read-only access to audit trail and reports |
 
 ## 5. Scope
-<!-- In-scope work is described ONLY as use cases (5.1) plus non-interactive items (5.2). Do not repeat a use case as a capability list, and do not restate business rules: cite their numbers from section 7. A use case spanning several CRSs is owned by one CRS; the others reference its UC ID under Dependencies. -->
 ### 5.1 Use Cases
-<!-- Repeat the block below once per use case. A CRS may have zero use cases ONLY if section 5.2 has at least one item; then write "N/A - no use cases; scope covered by 5.2 Other In-Scope Items" here and omit the block. UC ID: <CRS ID>-UC## . Actor may be a user role, an external system or a scheduler. Main flow: at most 7 high-level steps; detailed behaviour belongs in SR acceptance criteria. -->
-<!-- repeat min=0 -->
-#### {{UC_ID}}: {{UC_NAME}}
+#### TEST-CRS-01-UC01: Request Supplier Onboarding
 | Field | Value |
 |-------|-------|
-| Actor | {{USER ROLE / EXTERNAL SYSTEM / SCHEDULER}} |
-| Goal | {{WHAT_THE_ACTOR_WANTS_TO_ACHIEVE}} |
-| Trigger | {{WHAT_STARTS_IT}} |
-| Outcome | {{END_STATE_ON_SUCCESS}} |
-| Business rules applied | {{RULE NUMBERS FROM SECTION 7 or N/A - none}} |
+| Actor | Requester |
+| Goal | Raise a request to onboard a new supplier |
+| Trigger | Employee identifies a need for a new supplier |
+| Outcome | Onboarding request created and assigned to Procurement |
+| Business rules applied | 1 |
 
 | Step | Action |
 |------|--------|
-| S1 | {{ACTOR_OR_SYSTEM_ACTION}} |
+| S1 | Requester fills out the onboarding form with business justification and expected annual spend. |
 
 | Flow ID | Branches from step | Condition | Result |
 |---------|--------------------|-----------|--------|
-| {{A1 (alternate) / E1 (exception) or N/A - none}} | {{STEP_ID or N/A}} | {{CONDITION or N/A}} | {{RESULT or N/A}} |
-<!-- /repeat -->
+| A1 | S1 | Requester has an active account | Requester is redirected to the supplier registration flow |
+| E1 | S1 | Requester lacks necessary permissions | Error message displayed; request cannot be submitted |
+
+#### TEST-CRS-01-UC02: Supplier Self-Registration
+| Field | Value |
+|-------|-------|
+| Actor | Supplier contact |
+| Goal | Register as a new supplier |
+| Trigger | Secure, time-limited invitation link received from Procurement |
+| Outcome | Supplier account created and pending approval |
+| Business rules applied | 2, 3 |
+
+| Step | Action |
+|------|--------|
+| S1 | Supplier clicks the invitation link. |
+| S2 | System validates the link is active and not expired. |
+| S3 | Supplier enters company details. |
+| S4 | Supplier enters tax details. |
+| S5 | Supplier enters bank details. |
+| S6 | Supplier enters contact details. |
+| S7 | Supplier uploads required documents (tax certificates, bank letter, ISO certificates, insurance). |
+| S8 | System performs automated checks (tax ID format, bank account validation, sanctions screening). |
+| S9 | System creates a draft profile. |
+
+| Flow ID | Branches from step | Condition | Result |
+|---------|--------------------|-----------|--------|
+| A1 | S1 | Link expired | Error message displayed; link can be reissued by Procurement |
+| E1 | S8 | Tax ID format invalid | Submission blocked; error message displayed |
+| E2 | S8 | Bank account validation failed | Submission blocked; error message displayed |
+| E3 | S8 | Sanctions screening match found | Case routed to Compliance; approval blocked |
+
+#### TEST-CRS-01-UC03: Approve Supplier Onboarding
+| Field | Value |
+|-------|-------|
+| Actor | Procurement reviewer, Compliance reviewer, Finance approver |
+| Goal | Approve the supplier onboarding request |
+| Trigger | Supplier profile submitted and automated checks passed |
+| Outcome | Supplier record created in ERP vendor master |
+| Business rules applied | 4, 5, 6, 7 |
+
+| Step | Action |
+|------|--------|
+| S1 | Procurement reviewer reviews commercial details. |
+| S2 | Compliance reviewer reviews sanctions and certifications. |
+| S3 | Finance approver verifies bank and tax details. |
+| S4 | All approvers sign off. |
+| S5 | System creates approved vendor record in ERP. |
+
+| Flow ID | Branches from step | Condition | Result |
+|---------|--------------------|-----------|--------|
+| A1 | S1 | Procurement reviewer unavailable | Case escalated to manager |
+| E1 | S2 | Sanctions screening match found | Case routed back to Compliance for review |
+| E2 | S3 | Bank details mismatch | Case routed back to Finance for review |
+| E3 | S4 | Approver unavailable | Case escalated to manager |
+
+#### TEST-CRS-01-UC04: Update Supplier Profile
+| Field | Value |
+|-------|-------|
+| Actor | Supplier contact |
+| Goal | Update bank, address, or contact details |
+| Trigger | Supplier logs into the portal |
+| Outcome | Profile updated and re-approval triggered |
+| Business rules applied | 5, 6, 7, 8 |
+
+| Step | Action |
+|------|--------|
+| S1 | Supplier logs into the portal. |
+| S2 | Supplier selects "Update Profile". |
+| S3 | Supplier updates bank, address, or contact details. |
+| S4 | System validates changes. |
+| S5 | System triggers re-approval workflow. |
+
+| Flow ID | Branches from step | Condition | Result |
+|---------|--------------------|-----------|--------|
+| E1 | S4 | New bank details do not match existing record | Error message displayed; update blocked |
+| E2 | S5 | Finance approver unavailable | Case escalated to manager |
 
 ### 5.2 Other In-Scope Items
-<!-- Only work that is not an actor-driven use case: data migration, batch jobs, reports, housekeeping. Item ID: <CRS ID>-IS## -->
 | Item ID | Item | Type |
 |---------|------|------|
-| TEST-CRS-01-IS{{## or N/A - none}} | {{ITEM or N/A}} | {{MIGRATION / BATCH / REPORT / HOUSEKEEPING / OTHER or N/A}} |
+| TEST-CRS-01-IS01 | Audit log and standard reports | REPORT |
 
 ### 5.3 Out of Scope
 | # | Item | Reason |
-|---|------|--------|
-| 1 | {{ITEM or N/A - none}} | {{REASON or N/A}} |
+|---|------|-------|
+| 1 | Purchase orders, invoicing and payment processing | Out of scope for Release 1 |
+| 2 | Supplier performance scoring and contract management | Out of scope for Release 1 |
+| 3 | Migration cleanup of the full legacy vendor master | Separate data project |
+| 4 | Mobile native apps | The portal will be responsive web only |
 
 ## 6. Success Criteria
-<!-- At least one criterion must measure the Business Objective in section 2, with a target value and date. -->
 | # | Criterion | Measure | Target |
 |---|-----------|---------|--------|
-| 1 | {{CRITERION}} | {{MEASURE}} | {{TARGET}} |
+| 1 | Reduce supplier onboarding cycle time | Portal workflow timestamps | 7 working days |
+| 2 | Improve vendor master data quality | Monthly data-quality report | Under 2% records with errors |
+| 3 | Reduce payment rejections caused by bad bank data | Finance AP exception log | Under 5 per quarter |
+| 4 | Provide a complete audit trail for every approval | Internal audit sample | 100% of onboardings |
+| 5 | Cut Procurement time spent on follow-ups | Time survey, quarterly | Under 10% of team time |
+| 6 | Raise supplier satisfaction with onboarding | Post-onboarding survey | CSAT 4.0 / 5 or higher |
 
 ## 7. Business Rules
 | # | Rule |
 |---|------|
-| 1 | {{RULE or N/A - none}} |
+| 1 | Request form saves with mandatory fields; a unique request number is generated. |
+| 2 | Link expires after 14 days; expired links can be reissued by Procurement. |
+| 3 | Supplier can leave and resume; all mandatory fields validated before submit. |
+| 4 | Required document list changes by type/country; PDF, JPG, PNG up to 10 MB each. |
+| 5 | Invalid formats are blocked at entry; bank validation result is stored on the record. |
+| 6 | Screening runs on submit; any match routes the case to Compliance and blocks approval. |
+| 7 | Each approver can approve, reject or return for correction with a mandatory comment. |
+| 8 | Vendor record and ERP vendor number created within 15 minutes of final approval. |
+| 9 | Audit log is read-only and exportable; retained for 7 years. |
+| 10 | Bank changes always require Finance re-approval before taking effect in ERP. |
 
 ## 8. Quality and Compliance Expectations
-<!-- Business-level quality needs, in the client's terms. ID: <CRS ID>-QE## . Each one must be covered by at least one non-functional SR in Stage 2. Category: Performance / Security / Privacy and compliance / Availability / Usability and accessibility / Scalability / Other -->
 | QE ID | Category | Expectation | Measure or reference |
 |-------|----------|-------------|----------------------|
-| TEST-CRS-01-QE{{## or N/A - none}} | {{CATEGORY or N/A}} | {{EXPECTATION or N/A}} | {{MEASURE, STANDARD OR REGULATION or N/A}} |
+| TEST-CRS-01-QE01 | Security | Internal users sign in with company SSO; suppliers use email plus one-time passcode. | N/A |
+| TEST-CRS-01-QE02 | Security | Bank and tax data encrypted at rest and in transit (TLS 1.2+); bank numbers masked on screen except to Finance. | N/A |
+| TEST-CRS-01-QE03 | Access control | Role-based access; users see only the requests their role permits. | N/A |
+| TEST-CRS-01-QE04 | Availability | 99.5% uptime during business hours (Mon–Fri, 08:00–20:00 IST). | N/A |
+| TEST-CRS-01-QE05 | Performance | Pages load in under 3 seconds for 95% of requests at 200 concurrent users. | N/A |
+| TEST-CRS-01-QE06 | Scalability | Supports 3,000 active suppliers and 150 new onboardings per month without redesign. | N/A |
+| TEST-CRS-01-QE07 | Usability and accessibility | Supplier can complete registration in under 30 minutes; WCAG 2.1 AA accessible. | N/A |
+| TEST-CRS-01-QE08 | Data retention | Records and audit logs retained for 7 years, then archived per records policy. | N/A |
+| TEST-CRS-01-QE09 | Privacy and compliance | Personal data handled in line with applicable data-protection law (e.g. India DPDP Act, GDPR for EU suppliers). | N/A |
+| TEST-CRS-01-QE10 | Localisation | English at launch; date, currency and address formats by supplier country. | N/A |
 
 ## 9. Dependencies
 | Depends on | Type | Description |
 |------------|------|-------------|
-| {{ID_OR_NAME or N/A - none}} | {{CRS / EXTERNAL SYSTEM / DATA / TEAM or N/A}} | {{DESCRIPTION or N/A}} |
+| ERP Vendor Master API | EXTERNAL SYSTEM | API for creating and updating vendor master records. |
+| Sanctions-screening service | EXTERNAL SYSTEM | Subscription procured by Compliance. |
+| Bank account validation service | EXTERNAL SYSTEM | Service procured by Finance. |
+| HR System | EXTERNAL SYSTEM | Approval roles and delegations already defined. |
+| Identity team | TEAM | SSO configuration. |
+| ERP integration team | TEAM | Availability for build and testing. |
 
 ## 10. Assumptions and Constraints
 | Type | Description |
 |------|-------------|
-| {{ASSUMPTION / CONSTRAINT or N/A}} | {{DESCRIPTION or N/A - none}} |
+| ASSUMPTION | The ERP exposes an API for creating and updating vendor master records. |
+| ASSUMPTION | Suppliers have email access and can upload scanned documents. |
+| ASSUMPTION | Approval roles and delegations are already defined in the HR system. |
+| CONSTRAINT | Budget is capped at the approved FY27 allocation; no new ERP licences. |
+| CONSTRAINT | Go-live must avoid the year-end financial close window (15 Mar – 15 Apr). |
+| CONSTRAINT | Hosting must use the company's approved cloud tenancy. |
 
 ## 11. Risks
 | Risk | Likelihood | Impact | Mitigation |
 |------|------------|--------|------------|
-| {{RISK or N/A - none}} | {{HIGH / MEDIUM / LOW or N/A}} | {{HIGH / MEDIUM / LOW or N/A}} | {{MITIGATION or N/A}} |
+| ERP integration takes longer than planned | MEDIUM | HIGH | Start integration spike in week 1; fall back to a validated CSV upload for go-live. |
+| Suppliers resist using a portal | MEDIUM | MEDIUM | Short guide and video; Procurement helpdesk for first 3 months. |
+| Poor legacy data pollutes the new process | HIGH | MEDIUM | Run the separate data-cleanup project in parallel; validate on every profile update. |
+| Approvers become a bottleneck | MEDIUM | HIGH | SLA reminders, escalation and delegation rules (BR-13). |
+| Third-party screening or bank validation services unavailable | LOW | HIGH | Queue and retry; manual-check path with audit log entry. |
 
 ## 12. Open Questions
 | Question ID | Question | Raised to | Status | Answer |
 |-------------|----------|-----------|--------|--------|
-| TEST-CRS-01-Q{{##}} | {{QUESTION or N/A - none}} | {{NAME (ROLE) or N/A}} | {{OPEN / ANSWERED or N/A}} | {{ANSWER or N/A}} |
+| TEST-CRS-01-Q01 | Which specific ERP system is currently in use? | IT Director | OPEN | N/A |
+| TEST-CRS-01-Q02 | What is the exact format of the tax IDs used by suppliers? | Compliance Manager | OPEN | N/A |
+| TEST-CRS-01-Q03 | Which sanctions screening service will be used? | Compliance Manager | OPEN | N/A |
+| TEST-CRS-01-Q04 | What is the current data retention policy for audit logs? | IT Director | OPEN | N/A |
+| TEST-CRS-01-Q05 | Are there any specific compliance regulations that apply to the supplier onboarding process? | Compliance Manager | OPEN | N/A |
 
 ## 13. Change History
 | Version | Date | Change | Author | CR ID |
 |---------|------|--------|--------|-------|
-| {{X.Y}} | {{YYYY-MM-DD}} | {{CHANGE}} | {{NAME (ROLE)}} | {{CR_ID or N/A - initial}} |
+| 0.1 | 08 Dec 2026 | Initial draft for review | vinayak Kadam | N/A - initial |
