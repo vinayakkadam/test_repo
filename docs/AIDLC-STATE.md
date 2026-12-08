@@ -8,17 +8,17 @@
 | Current phase | 0 - Project Initiation |
 | Current stage | Stage 1 |
 | Stage status | IN REVIEW |
-| Waiting on | Member 1 (TECH LEADER) |
+| Waiting on | Ben Okafor (TECH LEADER) |
 | Last updated | 2026-12-08 by vinayak Kadam (PROJECT LEADER) |
 
 ## 2. Team
 | Name | Role |
 |------|------|
 | vinayak Kadam | PROJECT LEADER |
-| Member 1 | TECH LEADER |
-| Member 2 | PROJECT MANAGER |
-| Member 3 | CLIENT |
-| Member 4 | DEVELOPER |
+| Ben Okafor | TECH LEADER |
+| Dana Kim | PROJECT MANAGER |
+| Eli Novak | CLIENT |
+| Chen Li | DEVELOPER |
 | member 5 | DEVELOPER |
 
 ## 3. Integrations
