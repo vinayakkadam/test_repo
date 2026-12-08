@@ -43,7 +43,6 @@
 ## 6. Open Items
 | Item ID | Type | Description | Owner | Due |
 |---------|------|-------------|-------|-----|
-| OI-06 | QUESTION | The BRD states that 'Approved suppliers are created automatically in the ERP vendor master' (BR-08) with a target of 'within 15 minutes of final approval'. The dependency is 'ERP integration team availability for build and testing'. Is the 15-minute SLA a hard requirement for the integration process itself, or is it a target that can be missed if the ERP is slow to respond, provided the user sees a confirmation within the portal? | vinayak Kadam | N/A |
 | OI-07 | QUESTION | BLOCKING: The BRD states that 'Suppliers can update bank, address and contact details, which trigger re-approval' (BR-10). However, the 'Out of scope' section explicitly excludes 'Supplier self-service updates to bank, address and contact details, with re-approval'. Is this a contradiction, or is the 'self-service' aspect of the update out of scope while the 'trigger' logic remains in scope? | vinayak Kadam | N/A |
 | OI-08 | QUESTION | BLOCKING: The BRD states that 'Purchase orders, invoicing and payment processing' are out of scope (BR-16). However, the objective BO-03 is to 'Reduce payment rejections caused by bad bank data'. If payment processing is out of scope, how will the system measure 'payment rejections' (BO-03) or ensure that the 'bad bank data' issue is resolved in a way that impacts the Finance team's ability to pay? | vinayak Kadam | N/A |
 
