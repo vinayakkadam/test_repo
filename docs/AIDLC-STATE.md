@@ -43,7 +43,7 @@
 ## 6. Open Items
 | Item ID | Type | Description | Owner | Due |
 |---------|------|-------------|-------|-----|
-| OI-08 | QUESTION | BLOCKING: The BRD states that 'Purchase orders, invoicing and payment processing' are out of scope (BR-16). However, the objective BO-03 is to 'Reduce payment rejections caused by bad bank data'. If payment processing is out of scope, how will the system measure 'payment rejections' (BO-03) or ensure that the 'bad bank data' issue is resolved in a way that impacts the Finance team's ability to pay? | vinayak Kadam | N/A |
+| N/A - none | N/A | N/A | N/A | N/A |
 
 ## 7. Open Change Requests
 | CR ID | Summary | Status |
