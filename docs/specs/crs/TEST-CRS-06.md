@@ -24,6 +24,7 @@ Currently, supplier onboarding relies on email exchanges and manual data entry i
 | Supplier Contact | External vendor representative responsible for submitting company and compliance details. | Ability to register, submit documents, update profile details, and view the real-time status of their onboarding request. |
 
 ## 5. Scope
+<!-- In-scope work is described ONLY as use cases (5.1) plus non-interactive items (5.2). Do not repeat a use case as a capability list, and do not restate business rules: cite their numbers from section 7. A use case spanning several CRSs is owned by one CRS; the others reference its UC ID under Dependencies. -->
 ### 5.1 Use Cases
 <!-- repeat min=0 -->
 #### TEST-CRS-06-UC01: Register Supplier Profile
@@ -80,14 +81,18 @@ Currently, supplier onboarding relies on email exchanges and manual data entry i
 <!-- /repeat -->
 
 ### 5.2 Other In-Scope Items
+<!-- Only work that is not an actor-driven use case: data migration, batch jobs, reports, housekeeping. Item ID: <CRS ID>-IS## -->
 | Item ID | Item | Type |
 |---------|------|------|
 | TEST-CRS-06-IS01 | Supplier Profile Database | DATA |
 | TEST-CRS-06-IS02 | Status Notification Service | BATCH |
+| TEST-CRS-06-IS03 | Supplier Feed Integration | FEED |
+| TEST-CRS-06-IS04 | Supplier Status Update Feed | FEED |
+| TEST-CRS-06-IS05 | Supplier Profile Validation Feed | FEED |
 
 ### 5.3 Out of Scope
 | # | Item | Reason |
-|---|------|-------|
+|---|------|------|
 | 1 | Purchase orders, invoicing and payment processing | Covered by separate CRS (TEST-CRS-07). |
 | 2 | Supplier performance scoring and contract management | Out of scope for Release 1. |
 | 3 | Mobile native apps | The portal will be responsive web only. |
@@ -109,6 +114,7 @@ Currently, supplier onboarding relies on email exchanges and manual data entry i
 | 5 | Profile updates to address or contact details do not trigger re-approval. |
 
 ## 8. Quality and Compliance Expectations
+<!-- Business-level quality needs, in the client's terms. ID: <CRS ID>-QE## . Each one must be covered by at least one non-functional SR in Stage 2. Category: Performance / Security / Privacy and compliance / Availability / Usability and accessibility / Scalability / Other -->
 | QE ID | Category | Expectation | Measure or reference |
 |-------|----------|-------------|----------------------|
 | TEST-CRS-06-QE01 | Security | Bank and tax data encrypted at rest and in transit. | TLS 1.2+ |
@@ -118,7 +124,9 @@ Currently, supplier onboarding relies on email exchanges and manual data entry i
 ## 9. Dependencies
 | Depends on | Type | Description |
 |------------|------|-------------|
-| N/A - none | N/A | N/A |
+| TEST-CRS-06-IS03 | FEED | Supplier Feed Integration |
+| TEST-CRS-06-IS04 | FEED | Supplier Status Update Feed |
+| TEST-CRS-06-IS05 | FEED | Supplier Profile Validation Feed |
 
 ## 10. Assumptions and Constraints
 | Type | Description |
