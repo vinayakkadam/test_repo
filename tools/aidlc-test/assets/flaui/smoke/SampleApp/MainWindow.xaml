@@ -1,0 +1,10 @@
+<Window x:Class="SampleApp.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="AIDLC Sample Orders" Width="420" Height="220">
+  <StackPanel Margin="16">
+    <TextBox x:Name="OrderId" AutomationProperties.AutomationId="orderId" Margin="0,0,0,8" />
+    <Button x:Name="OpenOrder" Content="Open" AutomationProperties.AutomationId="openOrder" Click="OpenOrder_Click" Margin="0,0,0,8" />
+    <TextBlock x:Name="OrderStatus" AutomationProperties.AutomationId="orderStatus" Text="-" Margin="0,0,0,8" />
+    <Button x:Name="CancelOrder" Content="Cancel order" AutomationProperties.AutomationId="cancelOrder" Click="CancelOrder_Click" Margin="0,0,0,8" />
+    <TextBlock x:Name="Message" AutomationProperties.AutomationId="message" Text="" />
+  </StackPanel>
+</Window>

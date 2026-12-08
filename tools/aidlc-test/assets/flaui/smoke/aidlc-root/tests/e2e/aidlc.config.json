@@ -1,0 +1,6 @@
+{
+  "evidence": {"screenshot": "ALWAYS", "video": "ON FAILURE", "api": "NEVER", "log": "ON FAILURE", "network": "NEVER"},
+  "dataDir": "docs/test/data",
+  "resultsDir": "test-results",
+  "maskKeys": ["password", "token", "secret", "authorization", "api_key", "apikey"]
+}

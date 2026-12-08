@@ -1,0 +1,22 @@
+// Example: one Playwright test per test case; the title starts with the test case ID.
+// Rename to <SR ID>.spec.ts under tests/e2e/web/<SR ID>/ and replace the steps with the case's steps.
+import { test, expect, loadDataSet } from '../support/aidlc';
+
+const data = loadDataSet('ACME-SR-01-002-TD01');
+
+test('ACME-SR-01-002-TC01 Cancel an unpaid order', async ({ page, aidlc }) => {
+  const c1 = data.records.customers[0];
+  await aidlc.step(1, 'Sign in as C1 and open order O1', async () => {
+    await page.goto('/login');
+    await page.getByTestId('email').fill(String(c1.email));
+    await page.getByTestId('password').fill(String(c1.password));
+    await page.getByTestId('sign-in').click();
+    await page.goto('/orders/O1');
+    await expect(page.getByTestId('order-status')).toHaveText('UNPAID');      // [ACME-CRS-01-UC01-S4]
+  });
+  await aidlc.step(2, 'Cancel order and confirm', async () => {
+    await page.getByTestId('cancel-order').click();
+    await page.getByTestId('confirm').click();
+    await expect(page.getByTestId('order-status')).toHaveText('CANCELLED');   // [B1]
+  });
+});

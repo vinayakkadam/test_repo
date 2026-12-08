@@ -1,0 +1,15 @@
+# Example: one pytest test per test case; the name contains the test case ID (underscores for hyphens).
+# Rename to test_<SR ID with underscores>.py under tests/e2e/api/ and replace the steps with the case's steps.
+import os
+
+
+def test_ACME_SR_01_002_TC04_access_by_wrong_user(api, data_set, step):
+    data = data_set("ACME-SR-01-002-TD01")
+    c2 = data["records"]["customers"][1]
+    with step(1, "Cancel O1 as C2 (not the owner)"):
+        token = api.post("/auth/token", json={"email": c2["email"], "password": c2["password"]}).json()["token"]
+        r = api.post("/orders/O1/cancel", headers={"Authorization": f"Bearer {token}"})
+        assert r.status_code == 403                     # [B1]
+    with step(2, "Cancel O1 without signing in"):
+        r = api.post("/orders/O1/cancel")
+        assert r.status_code == 401                     # [B1]

@@ -1,0 +1,20 @@
+{
+  "_comment": "Gates of the AIDLC testing skill. Merged at run time into the workflow's gate model (tools/aidlc/gates.json); same rules: approver roles in order, real role holders, no unreviewed self-approval. Logged in docs/AUDIT.md with Phase / Stage 'T / <area>'.",
+  "gates": {
+    "T.1": {
+      "title": "Test strategy",
+      "approvers": [
+        "PL"
+      ],
+      "self_approval_if_reviewed": false
+    },
+    "T.2": {
+      "title": "Test summary report",
+      "approvers": [
+        "PL",
+        "CLIENT"
+      ],
+      "self_approval_if_reviewed": true
+    }
+  }
+}

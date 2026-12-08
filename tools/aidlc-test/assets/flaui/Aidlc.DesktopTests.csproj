@@ -1,0 +1,19 @@
+<!-- AIDLC desktop tests (WPF / WinForms) with FlaUI UIA3 + NUnit. Copied by: test_tools.py scripts --init DESKTOP
+     Run:  dotnet test tests/e2e/desktop --logger "junit;LogFilePath=<repo>/test-results/desktop/junit.xml"
+     Env:  AIDLC_DESKTOP_APP = full path of the installed application's .exe; secrets as listed in DATA.md -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="FlaUI.UIA3" Version="4.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="4.2.2" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="JunitXml.TestLogger" Version="4.1.0" />
+  </ItemGroup>
+</Project>

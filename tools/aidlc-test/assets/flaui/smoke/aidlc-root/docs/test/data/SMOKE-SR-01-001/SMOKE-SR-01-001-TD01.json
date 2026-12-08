@@ -1,0 +1,1 @@
+{"id": "SMOKE-SR-01-001-TD01", "description": "One unpaid and one paid order", "records": {"orders": [{"id": "O1", "status": "UNPAID"}, {"id": "O2", "status": "PAID"}]}, "inputs": [], "secrets": []}

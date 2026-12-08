@@ -1,0 +1,25 @@
+// Example: one NUnit test per test case; the method name contains the test case ID (underscores for hyphens).
+// Rename to <SR ID with underscores>Tests.cs under tests/e2e/desktop/ and replace the steps with the case's steps.
+using Aidlc.Testing;
+using FlaUI.Core.AutomationElements;
+using NUnit.Framework;
+
+public class ACME_SR_01_002_Tests : AidlcDesktopTest
+{
+    [Test]
+    public void ACME_SR_01_002_TC01_CancelUnpaidOrder()
+    {
+        var data = Aidlc.Testing.Aidlc.LoadDataSet("ACME-SR-01-002-TD01");
+        Step(1, "Open order O1", () =>
+        {
+            ById("orderId").AsTextBox().Text = "O1";
+            ById("openOrder").AsButton().Invoke();
+            Assert.That(ById("orderStatus").AsLabel().Text, Is.EqualTo("UNPAID"));      // [ACME-CRS-01-UC01-S4]
+        });
+        Step(2, "Cancel the order", () =>
+        {
+            ById("cancelOrder").AsButton().Invoke();
+            Assert.That(ById("orderStatus").AsLabel().Text, Is.EqualTo("CANCELLED"));   // [B1]
+        });
+    }
+}
