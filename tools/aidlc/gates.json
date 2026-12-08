@@ -1,0 +1,39 @@
+{
+  "_comment": "Machine-readable gate matrix. Must match references/roles-and-gates.md; change both together. Approver role codes map to the Team table roles in docs/AIDLC-STATE.md. Phase 3 gates are per cycle (3.1 plan, 3.3 close: AUDIT Phase / Stage '3 / Cycle <nn> - plan|close') or per SR (3.2 detailed design: cited in implementation record checkpoint 2); they have no stage_exit entry. Phase 0 Stage 2 (gate 0.2) exists only for legacy projects (Project type LEGACY in docs/AIDLC-STATE.md).",
+  "roles": {
+    "CLIENT": "CLIENT",
+    "PM": "PROJECT MANAGER",
+    "PL": "PROJECT LEADER",
+    "TL": "TECH LEADER",
+    "DEV": "DEVELOPER"
+  },
+  "gates": {
+    "0.1":              {"title": "Phase 0 Stage 1 project initiation", "approvers": ["PL"], "self_approval_if_reviewed": false},
+    "0.2":              {"title": "Phase 0 Stage 2 codebase baseline (legacy only)", "approvers": ["PL"], "self_approval_if_reviewed": false},
+    "1.1":              {"title": "Phase 1 Stage 1 CRSs", "approvers": ["PM", "CLIENT"], "self_approval_if_reviewed": false},
+    "1.2":              {"title": "Phase 1 Stage 2 SRS", "approvers": ["PL"], "self_approval_if_reviewed": false},
+    "1.3-core":         {"title": "Phase 1 Stage 3 architecture core", "approvers": ["TL", "PM"], "self_approval_if_reviewed": true},
+    "1.3-architecture": {"title": "Phase 1 Stage 3 architecture and ADRs", "approvers": ["TL", "PM"], "self_approval_if_reviewed": true},
+    "1.3-uiux":         {"title": "Phase 1 Stage 3 UI/UX", "approvers": ["CLIENT"], "self_approval_if_reviewed": false},
+    "1.3-api":          {"title": "Phase 1 Stage 3 API", "approvers": ["TL"], "self_approval_if_reviewed": true},
+    "1.3-db":           {"title": "Phase 1 Stage 3 DB", "approvers": ["TL"], "self_approval_if_reviewed": true},
+    "1.4":              {"title": "Phase 1 Stage 4 traceability", "approvers": ["PL"], "self_approval_if_reviewed": false},
+    "2.1":              {"title": "Phase 2 Stage 1 team and capacity", "approvers": ["PM"], "self_approval_if_reviewed": false},
+    "2.2":              {"title": "Phase 2 Stage 2 sizing", "approvers": ["TL"], "self_approval_if_reviewed": true},
+    "2.3":              {"title": "Phase 2 Stage 3 master plan", "approvers": ["PM", "CLIENT"], "self_approval_if_reviewed": false},
+    "3.1":              {"title": "Phase 3 cycle plan (frozen on merge)", "approvers": ["PL"], "self_approval_if_reviewed": true},
+    "3.2":              {"title": "Phase 3 SR detailed design", "approvers": ["TL"], "self_approval_if_reviewed": true},
+    "3.3":              {"title": "Phase 3 cycle close (frozen on merge)", "approvers": ["PL", "CLIENT"], "self_approval_if_reviewed": true}
+  },
+  "stage_exit": {
+    "0.1": ["0.1"],
+    "0.2": ["0.2"],
+    "1.1": ["1.1"],
+    "1.2": ["1.2"],
+    "1.3": ["1.3-core", "1.3-architecture", "1.3-uiux", "1.3-api", "1.3-db"],
+    "1.4": ["1.4"],
+    "2.1": ["2.1"],
+    "2.2": ["2.2"],
+    "2.3": ["2.3"]
+  }
+}

@@ -1,0 +1,7 @@
+.aidlc/
+__pycache__/
+test-results/
+node_modules/
+**/bin/
+**/obj/
+.DS_Store
