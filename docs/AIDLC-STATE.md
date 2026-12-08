@@ -7,7 +7,7 @@
 | Project type | SCRATCH |
 | Current phase | 1 - Requirements |
 | Current stage | Stage 1 |
-| Stage status | NOT STARTED |
+| Stage status | IN PROGRESS |
 | Waiting on | N/A - nothing pending |
 | Last updated | 2026-12-08 by vinayak Kadam (PROJECT LEADER) |
 
