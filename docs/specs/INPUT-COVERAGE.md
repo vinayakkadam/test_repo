@@ -21,24 +21,24 @@ Lands in - one or more of, separated by "; ":
 <!-- Source ID: IN## . Location: a path in the repository (default docs/specs/inputs/<YYYY-MM-DD>-<short-name>.<ext>), or "RESTRICTED: <location>" when the project recorded under Tailoring that inputs are kept outside the repository. -->
 | Source ID | Location | Received on | Provided by | Description |
 |-----------|----------|-------------|-------------|-------------|
-| {{IN##}} | {{PATH / RESTRICTED: LOCATION}} | {{YYYY-MM-DD}} | {{NAME (ROLE / ORGANISATION)}} | {{WHAT_IT_IS}} |
+| N/A | N/A - none | N/A | N/A - none | N/A |
 
 ## 3. Requirement Statements
 <!-- One row per requirement statement in the inputs. Statement ID: <Source ID>-S### (e.g. IN01-S004). Reference: page, paragraph or line in the source. Statement: the client's wording, shortened only if very long. Resolution: how an UNMAPPED statement was settled, or "N/A - mapped". -->
 | Statement ID | Reference | Statement | Lands in | Resolution |
 |--------------|-----------|-----------|----------|------------|
-| {{IN##-S###}} | {{PAGE / PARAGRAPH / LINE}} | {{STATEMENT}} | {{IDS / CRS_ID SC n / CRS_ID RULE n / CRS_ID OOS n / UNMAPPED}} | {{N/A - mapped / RESOLUTION}} |
+| N/A | N/A | N/A | N/A | N/A |
 
 ## 4. Coverage Summary
 <!-- Counts of statements in section 3. A statement landing in both a CRS item and Out of Scope counts as mapped. Verified by id_registry.py check. -->
 | Measure | Count |
 |---------|-------|
-| Requirement statements | {{N}} |
-| Mapped to CRS items | {{N}} |
-| Out of scope only | {{N}} |
-| Unmapped | {{N}} |
+| Requirement statements | N/A |
+| Mapped to CRS items | N/A |
+| Out of scope only | N/A |
+| Unmapped | N/A |
 
 ## 5. Change History
 | Version | Date | Change | Author | CR ID |
 |---------|------|--------|--------|-------|
-| {{X.Y}} | {{YYYY-MM-DD}} | {{CHANGE}} | {{NAME (ROLE)}} | {{CR_ID or N/A - initial}} |
+| 0.1 | 2026-12-14 | Initial draft | vinayak Kadam (PROJECT LEADER) | N/A - initial |
