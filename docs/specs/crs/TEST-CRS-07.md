@@ -116,21 +116,21 @@ The current vendor onboarding process relies on emailed PDF forms, a shared spre
 ## 10. Assumptions and Constraints
 | Type | Description |
 |------|-------------|
-| {{ASSUMPTION / CONSTRAINT or N/A}} | {{DESCRIPTION or N/A - none}} |
+| N/A | N/A - none |
 
 ## 11. Risks
 | Risk | Likelihood | Impact | Mitigation |
 |------|------------|--------|------------|
-| {{RISK or N/A - none}} | {{HIGH / MEDIUM / LOW or N/A}} | {{HIGH / MEDIUM / LOW or N/A}} | {{MITIGATION or N/A}} |
+| Risk of non-compliance due to missing audit trails | HIGH | HIGH | Implement automated logging for all onboarding actions and ensure data integrity. |
 
 ## 12. Open Questions
 | Question ID | Question | Raised to | Status | Answer |
 |-------------|----------|-----------|--------|--------|
-| TEST-CRS-07-Q01 | What specific data fields must be included in the audit log? | {{NAME (ROLE) or N/A}} | {{OPEN / ANSWERED or N/A}} | {{ANSWER or N/A}} |
-| TEST-CRS-07-Q02 | What is the exact format required for the audit log export? | {{NAME (ROLE) or N/A}} | {{OPEN / ANSWERED or N/A}} | {{ANSWER or N/A}} |
-| TEST-CRS-07-Q03 | Are there any specific compliance standards (e.g., ISO 27001) that the audit log must meet? | {{NAME (ROLE) or N/A}} | {{OPEN / ANSWERED or N/A}} | {{ANSWER or N/A}} |
+| TEST-CRS-07-Q01 | What specific data fields must be included in the audit log? | vinayak Kadam (PROJECT LEADER) | OPEN | N/A |
+| TEST-CRS-07-Q02 | What is the exact format required for the audit log export? | vinayak Kadam (PROJECT LEADER) | OPEN | N/A |
+| TEST-CRS-07-Q03 | Are there any specific compliance standards (e.g., ISO 27001) that the audit log must meet? | vinayak Kadam (PROJECT LEADER) | OPEN | N/A |
 
 ## 13. Change History
 | Version | Date | Change | Author | CR ID |
 |---------|------|--------|--------|-------|
-| {{X.Y}} | {{YYYY-MM-DD}} | {{CHANGE}} | {{NAME (ROLE)}} | {{CR_ID or N/A - initial}} |
+| 0.1 | 2026-12-14 | Initial draft | vinayak Kadam (PROJECT LEADER) | N/A - initial |
