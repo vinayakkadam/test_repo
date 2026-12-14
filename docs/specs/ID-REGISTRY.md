@@ -21,3 +21,18 @@ Tracker key: the item's key in the project tracker, or N/A - not synced. -->
 | TEST-CRS-05 | CRS | Integrate with ERP Vendor Master and Manage Supplier Profile Updates | N/A - top level | vinayak Kadam | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-08 | N/A |
 | TEST-CRS-06 | CRS | Provide Self-Service Supplier Profile Management and Status Visibility | N/A - top level | vinayak Kadam | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-08 | N/A |
 | TEST-CRS-07 | CRS | Implement Comprehensive Audit Logging and Reporting | N/A - top level | vinayak Kadam | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-08 | N/A |
+| TEST-CRS-03-UC01 | UC | Request New Supplier Onboarding | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-UC02 | UC | Supplier Self-Registration and Profile Setup | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-UC03 | UC | Multi-Step Approval Workflow | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-IS01 | IS | Status dashboard and email notifications for requesters, reviewers and suppliers | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-IS02 | IS | Audit log and standard reports | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE01 | QE | Security: Bank and tax data encrypted at rest and in transit | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE02 | QE | Security: Internal users sign in with company SSO | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE03 | QE | Access control: Role-based access; users see only the requests their role permits | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE04 | QE | Availability: 99.5% uptime during business hours | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE05 | QE | Performance: Pages load in under 3 seconds for 95% of requests | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE06 | QE | Scalability: Supports 3,000 active suppliers and 150 new onboardings per month | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE07 | QE | Usability: Supplier can complete registration in under 30 minutes | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE08 | QE | Data retention: Records and audit logs retained for 7 years | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE09 | QE | Compliance: Personal data handled in line with applicable data-protection law | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
+| TEST-CRS-03-QE10 | QE | Localisation: English at launch; date, currency and address formats by supplier country | TEST-CRS-03 | N/A - CRS owner | v0.1 | Draft | N/A - none | N/A - not synced | 2026-12-14 | N/A |
