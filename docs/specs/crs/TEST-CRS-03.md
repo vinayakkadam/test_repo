@@ -1,11 +1,11 @@
 <!-- AIDLC-TEMPLATE: TPL-CRS v1.5 | Do not edit this line -->
-# TEST-CRS-03: VOP-02: Configure Multi-Step Approval Workflow and SLA Management
+# TEST-CRS-03: Configure Multi-Step Approval Workflow and SLA Management
 
 ## 1. CRS Summary
 | Field | Value |
 |-------|-------|
 | CRS ID | TEST-CRS-03 |
-| Title | VOP-02: Configure Multi-Step Approval Workflow and SLA Management |
+| Title | Configure Multi-Step Approval Workflow and SLA Management |
 | Version | 0.1 |
 | Status | DRAFT |
 | Priority | MUST |

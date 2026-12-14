@@ -1,11 +1,11 @@
 <!-- AIDLC-TEMPLATE: TPL-CRS v1.5 | Do not edit this line -->
-# TEST-CRS-04: VOP-03: Automate Supplier Data Validation and Sanctions Screening
+# TEST-CRS-04: Automate Supplier Data Validation and Sanctions Screening
 
 ## 1. CRS Summary
 | Field | Value |
 |-------|-------|
 | CRS ID | TEST-CRS-04 |
-| Title | VOP-03: Automate Supplier Data Validation and Sanctions Screening |
+| Title | Automate Supplier Data Validation and Sanctions Screening |
 | Version | 0.1 |
 | Status | DRAFT |
 | Priority | MUST |

@@ -1,11 +1,11 @@
 <!-- AIDLC-TEMPLATE: TPL-CRS v1.5 | Do not edit this line -->
-# TEST-CRS-05: VOP-04: Integrate with ERP Vendor Master and Manage Supplier Profile Updates
+# TEST-CRS-05: Integrate with ERP Vendor Master and Manage Supplier Profile Updates
 
 ## 1. CRS Summary
 | Field | Value |
 |-------|-------|
 | CRS ID | TEST-CRS-05 |
-| Title | VOP-04: Integrate with ERP Vendor Master and Manage Supplier Profile Updates |
+| Title | Integrate with ERP Vendor Master and Manage Supplier Profile Updates |
 | Version | 0.1 |
 | Status | DRAFT |
 | Priority | MUST |

@@ -1,11 +1,11 @@
 <!-- AIDLC-TEMPLATE: TPL-CRS v1.5 | Do not edit this line -->
-# TEST-CRS-07: VOP-06: Implement Comprehensive Audit Logging and Reporting
+# TEST-CRS-07: Implement Comprehensive Audit Logging and Reporting
 
 ## 1. CRS Summary
 | Field | Value |
 |-------|-------|
 | CRS ID | TEST-CRS-07 |
-| Title | VOP-06: Implement Comprehensive Audit Logging and Reporting |
+| Title | Implement Comprehensive Audit Logging and Reporting |
 | Version | 0.1 |
 | Status | DRAFT |
 | Priority | MUST |

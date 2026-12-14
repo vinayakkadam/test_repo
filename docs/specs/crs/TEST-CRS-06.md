@@ -1,11 +1,11 @@
 <!-- AIDLC-TEMPLATE: TPL-CRS v1.5 | Do not edit this line -->
-# TEST-CRS-06: VOP-05: Provide Self-Service Supplier Profile Management and Status Visibility
+# TEST-CRS-06: Provide Self-Service Supplier Profile Management and Status Visibility
 
 ## 1. CRS Summary
 | Field | Value |
 |-------|-------|
 | CRS ID | TEST-CRS-06 |
-| Title | VOP-05: Provide Self-Service Supplier Profile Management and Status Visibility |
+| Title | Provide Self-Service Supplier Profile Management and Status Visibility |
 | Version | 0.1 |
 | Status | DRAFT |
 | Priority | MUST |

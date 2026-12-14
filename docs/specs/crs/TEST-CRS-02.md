@@ -1,11 +1,11 @@
 <!-- AIDLC-TEMPLATE: TPL-CRS v1.5 | Do not edit this line -->
-# TEST-CRS-02: VOP-01: Implement Self-Service Vendor Onboarding Portal
+# TEST-CRS-02: Implement Self-Service Vendor Onboarding Portal
 
 ## 1. CRS Summary
 | Field | Value |
 |-------|-------|
 | CRS ID | TEST-CRS-02 |
-| Title | VOP-01: Implement Self-Service Vendor Onboarding Portal |
+| Title | Implement Self-Service Vendor Onboarding Portal |
 | Version | 0.1 |
 | Status | DRAFT |
 | Priority | MUST |
